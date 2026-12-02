@@ -4,78 +4,95 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D'Ogro Barber — Levantamento para Escopo</title>
-<style>
-:root{--bg:#111;--card:#1b1b1b;--tx:#f2f2f2;--mut:#b5b5b5;--ac:#c9a227;--er:#c62828;--ok:#4caf7a;color-scheme:dark}
+<style id="visual">
+/* Tokens (fonte: design/DESIGN.md) */
+:root{--bg:#0b0b0c;--tx:#f5f5f5;--mut:#c4c4c4;--ac:#c9a227;--ac2:#e3c35a;--er:#c62828;--ok:#5fd08f;
+--glass:rgba(28,28,30,.76);--brd:rgba(255,255,255,.16);--hi:rgba(255,255,255,.2);color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-bottom:200px}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55;font-size:18px}
-.wrap{max-width:760px;margin:auto;padding:24px 16px 200px}
-header .tag{color:var(--ac);font-weight:700;letter-spacing:.12em;font-size:.8rem}
-h1{margin:.2em 0;font-size:1.7rem}
-.sub{color:var(--mut)}
-.box{background:var(--card);border-radius:14px;padding:18px;margin:18px 0;border:1px solid #2a2a2a}
-.help summary{cursor:pointer;font-weight:700;color:var(--ac)}
-.help ol{padding-left:1.2em}
-h2{color:var(--ac);font-size:1.2rem;margin:36px 0 8px;border-bottom:1px solid #333;padding-bottom:6px}
-.q label{display:block;margin-bottom:10px}
+body{margin:0;font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:var(--bg);
+background-image:radial-gradient(60vmax 40vmax at 10% -5%,rgba(201,162,39,.30),transparent 60%),radial-gradient(50vmax 40vmax at 100% 40%,rgba(201,162,39,.14),transparent 60%);background-attachment:fixed;min-height:100vh}
+.wrap{max-width:560px;margin:auto;padding:28px 16px 200px}
+header .tag{color:var(--ac2);font-weight:700;letter-spacing:.14em;font-size:.8rem}
+h1{margin:.15em 0 .1em;font-size:1.9rem;line-height:1.15}
+.sub{color:var(--mut);margin:0}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--brd);border-radius:20px;box-shadow:inset 0 1px 0 var(--hi),0 10px 30px rgba(0,0,0,.45)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:#1c1c1e}}
+@media (prefers-reduced-transparency:reduce){.glass{background:#1c1c1e;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (max-width:420px){.glass{-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%)}}
+.intro{padding:14px 16px;margin:18px 0;display:flex;gap:12px;align-items:center}
+.intro p{margin:0}
+.help{margin:0 0 8px}
+.help summary{cursor:pointer;min-height:48px;display:flex;align-items:center;padding:0 16px;color:var(--ac2);font-weight:700}
+.help ol{margin:0;padding:0 16px 8px 38px}
+.help .st{padding:0 16px 14px;margin:0}
+.aviso{margin:8px 4px}
+h2{color:var(--ac2);font-size:1.05rem;margin:32px 4px 10px;font-weight:700}
+.q{padding:18px;margin:0 0 14px}
+.q .n{color:var(--ac2);font-weight:700;font-size:.85rem}
+.q label{display:block;margin:2px 0 12px;font-size:1.02rem}
 .q label b{color:#fff}
-textarea{width:100%;min-height:110px;padding:12px;border-radius:10px;border:1px solid #777;background:#0d0d0d;color:var(--tx);font-size:1em;font-family:inherit}
-textarea::placeholder{color:#9a9a9a;opacity:1}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
-button,.file{font-size:1rem;padding:12px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:600;min-height:48px;display:inline-flex;align-items:center}
+textarea{width:100%;min-height:96px;padding:12px;border-radius:14px;border:1px solid #8a8a8a;background:rgba(0,0,0,.45);color:var(--tx);font-size:1rem;font-family:inherit;resize:vertical}
+textarea::placeholder{color:#a8a8a8;opacity:1}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+button,.file{font-size:1rem;font-family:inherit;padding:0 18px;border-radius:999px;border:1px solid transparent;cursor:pointer;font-weight:600;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--tx)}
 button:disabled{opacity:.6;cursor:wait}
-.rec{background:var(--ac);color:#111}
-.rec.on{background:var(--er);color:#fff}
-.sec{background:#333;color:var(--tx);border:1px solid #777}
+.rec{background:linear-gradient(180deg,var(--ac2),var(--ac));color:#111;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.q .rec{flex:1}
+.rec.on{background:var(--er);color:#fff;box-shadow:none}
+.sec{background:rgba(255,255,255,.08);color:var(--tx);border-color:rgba(255,255,255,.4)}
 .file input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-.file:focus-within{outline:3px solid var(--ac);outline-offset:2px}
-audio{width:100%;margin-top:10px}
-.st{font-size:.9em;color:var(--mut)}
+.file:focus-within{outline:3px solid var(--ac2);outline-offset:3px}
+audio{width:100%;margin-top:12px}
+.st{font-size:.92em;color:var(--mut)}
 .done{color:var(--ok);font-weight:700}
-:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.bar{position:fixed;bottom:0;left:0;right:0;background:#000d;backdrop-filter:blur(6px);padding:12px 16px;border-top:1px solid #333}
-.bar .in{max-width:760px;margin:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.prog{flex:1;min-width:160px}
-.prog div{height:8px;background:#333;border-radius:8px;overflow:hidden}
-.prog span{display:block;height:100%;background:var(--ac);width:0}
+.q[data-estado=gravando] .st{color:#fff;background:rgba(198,40,40,.35);padding:6px 10px;border-radius:12px}
+.q[data-estado=salvo]{border-color:rgba(95,208,143,.45)}
+:focus-visible{outline:3px solid var(--ac2);outline-offset:3px}
+.bar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:536px;margin:auto;padding:12px 14px;border-radius:26px}
+.bar .in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.prog{flex:1;min-width:110px}
+.prog small{color:var(--mut)}
+.prog div{height:8px;background:rgba(255,255,255,.2);border-radius:8px;overflow:hidden;margin-top:4px}
+.prog span{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.bar .st{width:100%;min-height:1.2em;margin:0}
+.bar button{padding:0 16px}
+#exp{min-width:52px;padding:0}
+@media (prefers-reduced-motion:reduce){.prog span{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div class="tag">GUIA DE ENTREVISTA GRAVADA</div>
-  <h1>D'Ogro Barber — Levantamento para Escopo</h1>
-  <p class="sub">Roteiro de conversa para mapear visão, rotina, presença digital, atendimento e curso antes de definir o escopo.</p>
-</header>
+  <div class="tag">D'OGRO BARBER</div>
+  <h1>Entrevista rápida</h1>
+  <p class="sub">20 perguntas. Fale ou escreva, do seu jeito.</p>
 
-<div class="box">
-  <p><b>Responda do jeito que preferir:</b> escrevendo, gravando um áudio ou os dois. Não precisa responder tudo de uma vez — o que você escreve e grava fica salvo neste aparelho.</p>
-</div>
+<div class="glass intro"><span aria-hidden="true">💾</span><p>Salvamos tudo neste aparelho. Pode parar e voltar depois.</p></div>
 
-<details class="box help" open>
-  <summary>🎙️ Como responder por áudio (passo a passo)</summary>
+<details class="glass help">
+  <summary>Como gravar áudio</summary>
   <ol>
-    <li>Toque no botão amarelo <b>“Gravar áudio”</b> da pergunta.</li>
-    <li>Se o celular perguntar, toque em <b>“Permitir”</b> o microfone.</li>
-    <li>Fale normalmente. O botão fica <b>vermelho</b> enquanto grava.</li>
-    <li>Terminou? Toque em <b>“Parar”</b>. O áudio aparece logo abaixo para você ouvir.</li>
-    <li>Não gostou? Toque em <b>“Apagar”</b>, confirme e grave de novo.</li>
-    <li>Já tem o áudio gravado no WhatsApp ou no celular? Use <b>“Anexar áudio”</b> e escolha o arquivo. No iPhone, primeiro salve o áudio do WhatsApp: toque e segure o áudio, toque em <b>“Encaminhar”</b>, depois no ícone de compartilhar e em <b>“Salvar em Arquivos”</b>.</li>
-    <li>No final, toque em <b>“Enviar respostas”</b> e confirme. Pronto!</li>
+    <li>Toque em <b>Gravar</b> e permita o microfone.</li>
+    <li>Fale. Toque em <b>Parar</b> ao terminar.</li>
+    <li>Ouça. Não gostou? <b>Apagar</b> e grave de novo.</li>
+    <li>No fim, toque em <b>Enviar</b>. O texto do áudio é feito no envio.</li>
   </ol>
-  <p class="st">Seus áudios e textos ficam salvos neste aparelho, mesmo se você fechar a página. Use sempre o mesmo celular e o mesmo navegador, e envie em poucos dias: alguns celulares (principalmente iPhone) apagam o que ficou guardado se a página passar muitos dias sem ser aberta. Abra este link no <b>Safari</b> ou no <b>Chrome</b>, e não dentro do WhatsApp ou do Instagram: lá o microfone pode falhar e as respostas podem sumir.</p>
+  <p class="st">Áudio do WhatsApp? Use <b>Anexar</b>. No iPhone, salve antes em <b>Arquivos</b>.</p>
 </details>
+<p class="st aviso">Abra no <b>Safari</b> ou <b>Chrome</b>, não dentro do WhatsApp ou Instagram.</p>
+</header>
 
 <main id="form"></main>
 </div>
 
-<div class="bar"><div class="in">
-  <div class="prog"><small id="pt">0 de 20 respondidas</small><div><span id="pb"></span></div></div>
-  <button class="rec" id="send">📤 Enviar respostas</button>
-  <button class="sec" id="exp">⬇️ Baixar</button>
+<footer class="bar glass"><div class="in">
+  <div class="prog"><small id="pt">0 de 20</small><div><span id="pb"></span></div></div>
+  <button class="rec" id="send">📤 Enviar</button>
+  <button class="sec" id="exp" aria-label="Baixar respostas">⬇️</button>
   <span class="st" id="sendst" aria-live="polite" style="width:100%"></span>
-</div></div>
+</div></footer>
 
 <script>
 /* ===== CONFIGURAÇÃO ===== */
@@ -143,12 +160,12 @@ S.forEach(sec=>{
   const h=document.createElement("h2");h.textContent=sec.t;form.appendChild(h);
   sec.q.forEach(([lb,txt])=>{
     const id="q"+n++;ALL.push({id,sec:sec.t,lb,tx:txt});
-    const d=document.createElement("section");d.className="box q";
+    const d=document.createElement("section");d.className="glass q";d.dataset.estado="parado";
     d.innerHTML=`<label for="${id}">${lb?`<b>${esc(lb)}</b> `:""}${esc(txt)}</label>
-<textarea id="${id}" placeholder="Escreva aqui (opcional se gravar áudio)"></textarea>
+<textarea id="${id}" placeholder="Escreva aqui ou grave"></textarea>
 <div class="row">
- <button class="rec" data-r="${id}" aria-pressed="false">🎙️ Gravar áudio</button>
- <label class="file sec">📎 Anexar áudio<input type="file" accept="audio/*" data-f="${id}"></label>
+ <button class="rec" data-r="${id}" aria-pressed="false">🎙️ Gravar</button>
+ <label class="file sec">📎 Anexar<input type="file" accept="audio/*" data-f="${id}"></label>
  <button class="sec" data-x="${id}" hidden>🗑️ Apagar</button>
  <span class="st" id="s_${id}" aria-live="polite"></span>
 </div><audio id="a_${id}" controls hidden></audio>`;
@@ -170,7 +187,7 @@ const urls={};
 
 function upd(){
   const c=ALL.filter(q=>(saved[q.id]||"").trim()||audios[q.id]).length;
-  $("pt").textContent=`${c} de ${ALL.length} respondidas`;
+  $("pt").textContent=`${c} de ${ALL.length}`;
   $("pb").style.width=(c/ALL.length*100)+"%";
 }
 
@@ -180,14 +197,15 @@ async function setAudio(id,blob,persist=true){
   if(urls[id])URL.revokeObjectURL(urls[id]);
   a.src=urls[id]=URL.createObjectURL(blob);a.hidden=false;
   document.querySelector(`[data-x="${id}"]`).hidden=false;
-  s.textContent="✔ Áudio salvo";s.className="st done";upd();
+  s.textContent="✔ Áudio salvo";s.className="st done";document.querySelector(`[data-x="${id}"]`).closest(".q").dataset.estado="salvo";upd();
   if(persist){
     try{await idbPut(id,{b:await blob.arrayBuffer(),t:blob.type});}
-    catch(e){s.textContent="⚠ Áudio pronto, mas não foi salvo no aparelho. Envie antes de fechar.";s.className="st";}
+    catch(e){s.textContent="⚠ Não salvou no aparelho. Envie antes de fechar.";s.className="st";}
   }
 }
 
 /* ===== GRAVAÇÃO / APAGAR ===== */
+const r_reset=id=>{const b=document.querySelector(`[data-r="${id}"]`);if(b)b.textContent="🎙️ Gravar";};
 let cur=null;
 form.addEventListener("click",async e=>{
   const r=e.target.closest("[data-r]"),x=e.target.closest("[data-x]");
@@ -196,38 +214,38 @@ form.addEventListener("click",async e=>{
     delete audios[id];try{await idbDel(id);}catch(_){}
     const a=$("a_"+id);a.hidden=true;a.removeAttribute("src");x.hidden=true;
     if(urls[id]){URL.revokeObjectURL(urls[id]);delete urls[id];}
-    $("s_"+id).textContent="Áudio apagado";$("s_"+id).className="st";upd();return;
+    $("s_"+id).textContent="Áudio apagado";$("s_"+id).className="st";x.closest(".q").dataset.estado="parado";r_reset(id);upd();return;
   }
   if(!r)return;
   const id=r.dataset.r,s=$("s_"+id);
   if(cur&&cur.id===id){if(cur.rec)cur.rec.stop();return;}
-  if(cur){s.textContent="Pare a outra gravação primeiro.";return;}
-  if(!navigator.mediaDevices||!window.MediaRecorder){s.textContent="Seu navegador não grava aqui. Use “Anexar áudio”.";return;}
+  if(cur){s.textContent="Pare a outra gravação.";return;}
+  if(!navigator.mediaDevices||!window.MediaRecorder){s.textContent="Não grava neste navegador. Use “Anexar”.";return;}
   let st=null;r.disabled=true; /* [T4] trava o botão durante o pedido de permissão */
   cur={id,rec:null}; /* [T1-H5] reserva antes do await: impede 2ª gravação em outra pergunta enquanto o pedido de permissão está aberto */
   try{
     st=await navigator.mediaDevices.getUserMedia({audio:true});
     const rec=new MediaRecorder(st),ch=[];let t=0;
-    const tm=setInterval(()=>{t++;s.textContent=`● Gravando… ${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`;},1000);
+    const tm=setInterval(()=>{t++;s.textContent=`● Gravando · ${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`;},1000);
     rec.ondataavailable=ev=>{if(ev.data.size)ch.push(ev.data);};
     rec.onstop=()=>{
       clearInterval(tm);st.getTracks().forEach(k=>k.stop());
-      r.classList.remove("on");r.textContent="🎙️ Gravar de novo";r.setAttribute("aria-pressed","false");s.setAttribute("aria-live","polite");cur=null;
+      r.classList.remove("on");r.textContent="🎙️ Gravar de novo";r.setAttribute("aria-pressed","false");r.closest(".q").dataset.estado="parado";s.setAttribute("aria-live","polite");cur=null;
       const ty=rec.mimeType||(ch[0]&&ch[0].type)||(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported("audio/webm")?"audio/webm":"audio/mp4");
       const b=new Blob(ch,{type:ty});
-      if(!b.size){s.textContent="⚠ A gravação ficou vazia. Toque em “Gravar de novo”.";s.className="st";return;}
+      if(!b.size){s.textContent="⚠ Gravação vazia. Toque em “Gravar de novo”.";s.className="st";return;}
       setAudio(id,fixType(b));
     };
     rec.onerror=()=>{if(rec.state!=="inactive")rec.stop();};
     st.getTracks().forEach(k=>k.onended=()=>{if(rec.state!=="inactive")rec.stop();});
     rec.start();cur={id,rec};
-    r.classList.add("on");r.textContent="⏹️ Parar";r.setAttribute("aria-pressed","true");
-    s.textContent="● Gravando… 0:00";s.className="st";
+    r.classList.add("on");r.textContent="⏹️ Parar";r.setAttribute("aria-pressed","true");r.closest(".q").dataset.estado="gravando";
+    s.textContent="● Gravando · 0:00";s.className="st";
     setTimeout(()=>{if(cur&&cur.id===id)s.setAttribute("aria-live","off");},500); /* [T3] cronômetro não é anunciado a cada segundo */
   }catch(err){
     cur=null; /* [T1-H5] */
     if(st)st.getTracks().forEach(k=>k.stop());
-    s.textContent="Microfone bloqueado. Permita o acesso ou use “Anexar áudio”.";
+    s.textContent="Microfone bloqueado. Permita ou use “Anexar”.";
   }finally{r.disabled=false;}
 });
 form.addEventListener("change",e=>{
@@ -254,17 +272,17 @@ async function post(dados,tentativas=2){
 }
 $("send").onclick=async()=>{
   const st=$("sendst"),bt=$("send");
-  if(cur){st.textContent="Pare a gravação antes de enviar.";return;}
+  if(cur){st.textContent="Pare a gravação antes.";return;}
   /* [T1-H6] URL não configurada: avisa em vez de falhar com erro genérico */
-  if(!/^https:\/\/script\.google\.com\//.test(URL_ENVIO)){st.className="st";st.textContent="⚠ Envio automático ainda não configurado. Toque em “Baixar” e mande o arquivo pelo WhatsApp.";return;}
-  if(!confirm("Enviar as respostas agora?"))return;
-  bt.disabled=true;st.className="st";st.textContent="⏳ Enviando… não feche a página.";
+  if(!/^https:\/\/script\.google\.com\//.test(URL_ENVIO)){st.className="st";st.textContent="⚠ Envio ainda não configurado. Use ⬇️ e mande pelo WhatsApp.";return;}
+  if(!confirm("Enviar agora?"))return;
+  bt.disabled=true;st.className="st";st.textContent="⏳ Enviando… não feche.";
   try{
     const {pasta}=await post({acao:"iniciar"});
     const comAudio=ALL.filter(q=>audios[q.id]),erros={};
     let i=0;
     for(const q of comAudio){
-      st.textContent=`⏳ Enviando áudio ${++i} de ${comAudio.length}… não feche a página.`;
+      st.textContent=`⏳ Enviando áudio ${++i} de ${comAudio.length}…`;
       const a=audios[q.id];
       try{
         /* [T5] limite agora é por áudio (base64 aumenta ~33%) */
@@ -272,24 +290,31 @@ $("send").onclick=async()=>{
         await post({acao:"audio",pasta,idx:ALL.indexOf(q),mime:a.type||"audio/webm",audio:await b64(a)});
       }catch(e){console.error("Áudio "+q.id+" falhou:",e);erros[q.id]=String(e.message||e);}
     }
-    st.textContent="⏳ Montando o documento… não feche a página.";
+    /* [T7] transcrição por áudio, em POST separado (limite de 6 min do Apps Script); falha aqui não impede o envio */
+    i=0;
+    for(const q of comAudio){
+      if(erros[q.id])continue;
+      st.textContent=`⏳ Transformando áudio ${++i} de ${comAudio.length} em texto…`;
+      try{await post({acao:"transcrever",pasta,idx:ALL.indexOf(q)},1);}catch(e){console.warn("Transcrição "+q.id+" indisponível:",e);}
+    }
+    st.textContent="⏳ Montando o documento…";
     const j=await post({acao:"finalizar",pasta,enviadoEm:new Date().toISOString(),
       respostas:ALL.map(q=>({secao:q.sec,pergunta:(q.lb+" "+q.tx).trim(),texto:saved[q.id]||"",
         temAudio:!!audios[q.id],erroAudio:erros[q.id]||""}))});
     st.className="st done";st.textContent=j.falhas&&j.falhas.length
-      ?`✔ Respostas enviadas, mas ${j.falhas.length} áudio(s) falharam. Toque em “Baixar” e mande o arquivo pelo WhatsApp.`
-      :"✔ Respostas enviadas! Obrigado.";
+      ?`✔ Enviado, mas ${j.falhas.length} áudio(s) falharam. Use ⬇️ e mande pelo WhatsApp.`
+      :"✔ Enviado. Obrigado!";
   }catch(e){
     console.error("Envio falhou:",e);
-    st.className="st";st.textContent="⚠ Não foi possível enviar. Toque em “Baixar” e mande o arquivo pelo WhatsApp.";
+    st.className="st";st.textContent="⚠ Não enviou. Use ⬇️ e mande pelo WhatsApp.";
   }finally{bt.disabled=false;}
 };
 
 /* ===== RESERVA: DOWNLOAD DAS RESPOSTAS ===== */
 $("exp").onclick=async()=>{
   const st=$("sendst"),bt=$("exp");
-  if(cur){st.textContent="Pare a gravação antes de baixar.";return;} /* [T1-H9] gravação em curso ficaria de fora */
-  bt.disabled=true;st.className="st";st.textContent="⏳ Preparando o arquivo…";
+  if(cur){st.textContent="Pare a gravação antes.";return;} /* [T1-H9] gravação em curso ficaria de fora */
+  bt.disabled=true;st.className="st";st.textContent="⏳ Preparando…";
   try{
   let h=`<!DOCTYPE html><html lang="pt-BR"><meta charset="UTF-8"><title>Respostas D'Ogro Barber</title><body style="font-family:sans-serif;max-width:760px;margin:auto;padding:20px"><h1>Respostas — D'Ogro Barber</h1><p>${new Date().toLocaleString("pt-BR")}</p>`,last="";
   for(const q of ALL){
@@ -302,7 +327,7 @@ $("exp").onclick=async()=>{
   a.href=URL.createObjectURL(new Blob([h+"</body></html>"],{type:"text/html"}));
   a.download="respostas-dogro-barber.html";document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-  st.textContent="✔ Arquivo pronto. Mande pelo WhatsApp.";
+  st.textContent="✔ Pronto. Mande pelo WhatsApp.";
   }catch(e){console.error(e);st.textContent="⚠ Não foi possível gerar o arquivo.";}
   finally{bt.disabled=false;}
 };
